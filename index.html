@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Likert Scale • Échelle de Likert</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <div class="title" id="appTitle">Likert Scale</div>
+          <div class="subtitle" id="appSubtitle">Bilingual, customizable responses</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="chip" id="langBtn" type="button" aria-label="Toggle language">FR</button>
+        <button class="chip" id="installBtn" type="button" hidden>Install</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card">
+        <div class="row">
+          <h2 id="takeSurveyTitle">Survey</h2>
+          <div class="row right">
+            <select id="surveyPicker" class="select" aria-label="Survey picker"></select>
+            <button class="btn" id="newResponseBtn" type="button">New response</button>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="pill"><span id="respondentLabel">Respondent</span>: <input id="respondent" class="input" placeholder="Name / ID" /></div>
+          <div class="pill"><span id="dateLabel">Date</span>: <span id="now"></span></div>
+        </div>
+
+        <div id="questionsWrap" class="questions"></div>
+
+        <div class="row actions">
+          <button class="btn primary" id="saveBtn" type="button">Save</button>
+          <button class="btn" id="resetBtn" type="button">Reset</button>
+          <button class="btn ghost" id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="btn ghost" id="exportJsonBtn" type="button">Export JSON</button>
+        </div>
+
+        <p class="hint" id="privacyHint">
+          Stored locally on this device (no server).
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2 id="customTitle">Customize</h2>
+          <div class="row right">
+            <button class="btn" id="loadExamplesBtn" type="button">Load examples</button>
+            <button class="btn danger" id="resetAllBtn" type="button">Factory reset</button>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label class="label" id="surveyNameLabel">Survey name</label>
+            <input id="surveyName" class="input" placeholder="e.g., Customer satisfaction" />
+          </div>
+
+          <div>
+            <label class="label" id="scalePointsLabel">Scale points</label>
+            <select id="scalePoints" class="select">
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label class="label" id="labelsEnLabel">Labels (English)</label>
+            <textarea id="labelsEn" class="textarea" rows="3"
+              placeholder="Comma-separated, e.g. Strongly disagree, Disagree, Neutral, Agree, Strongly agree"></textarea>
+          </div>
+
+          <div>
+            <label class="label" id="labelsFrLabel">Libellés (Français)</label>
+            <textarea id="labelsFr" class="textarea" rows="3"
+              placeholder="Séparés par des virgules, ex. Tout à fait en désaccord, En désaccord, Neutre, D’accord, Tout à fait d’accord"></textarea>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label class="label" id="questionsEnLabel">Questions (English) — one per line</label>
+            <textarea id="questionsEn" class="textarea" rows="8"
+              placeholder="Write one question per line..."></textarea>
+          </div>
+
+          <div>
+            <label class="label" id="questionsFrLabel">Questions (Français) — une par ligne</label>
+            <textarea id="questionsFr" class="textarea" rows="8"
+              placeholder="Écris une question par ligne..."></textarea>
+          </div>
+        </div>
+
+        <div class="row actions">
+          <button class="btn primary" id="saveSurveyBtn" type="button">Save survey</button>
+          <button class="btn" id="duplicateSurveyBtn" type="button">Duplicate</button>
+          <button class="btn danger" id="deleteSurveyBtn" type="button">Delete</button>
+        </div>
+
+        <details class="details">
+          <summary id="tipsSummary">Tips</summary>
+          <ul class="list" id="tipsList">
+            <li>Match the number of labels to the scale points (3–7).</li>
+            <li>Questions can differ in EN/FR, but ideally keep same count.</li>
+            <li>Exports include the language used and the numeric score.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2 id="savedTitle">Saved responses</h2>
+          <button class="btn ghost" id="clearResponsesBtn" type="button">Clear saved</button>
+        </div>
+        <div id="responsesList" class="responses"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footerText">Likert PWA • Offline-ready</span>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
